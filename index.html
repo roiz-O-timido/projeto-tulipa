@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nosso Universo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chuva-petalas" id="chuva-petalas"></div>
+
+    <main class="app-container">
+
+        <div class="secao-timer">
+            <h3 id="titulo-timer">Tempo de Namoro</h3>
+            <p id="relogio-namoro">Carregando tempo...</p>
+            
+            <div class="seletor-tempos">
+                <button class="btn-tempo ativo" onclick="mudarMarcoTempo('namoro')">❤️ Relação</button>
+                <button class="btn-tempo" onclick="mudarMarcoTempo('lua')">🌕 Luas Cheias</button>
+                <button class="btn-tempo" onclick="mudarMarcoTempo('estacao')">🍁 Estações</button>
+            </div>
+        </div>
+
+        <section class="secao-raspadinha">
+            <p class="subtexto">Raspe com o dedo para descobrir a tulipa do dia!</p>
+            <div class="raspadinha-container">
+                <img src="caule.png" class="caule-fixo" alt="Caule da Tulipa">
+                <div id="flor-revelada" class="flor-bg"></div>
+                <canvas id="canvas-raspadinha" width="260" height="260"></canvas>
+            </div>
+            <div id="status-flor" class="status-texto"></div>
+        </section>
+
+        <section class="secao-carrossel">
+            <div class="palco-3d">
+                <div class="globo-carrossel" id="globo">
+                    <div class="face-foto" style="--i: 0;"><img src="foto.gato.jpg" alt="Foto 1"></div>
+                    <div class="face-foto" style="--i: 1;"><img src="foto.gato.jpg" alt="Foto 2"></div>
+                    <div class="face-foto" style="--i: 2;"><img src="foto.gato.jpg" alt="Foto 3"></div>
+                    <div class="face-foto" style="--i: 3;"><img src="foto.gato.jpg" alt="Foto 4"></div>
+                    <div class="face-foto" style="--i: 4;"><img src="foto.gato.jpg" alt="Foto 5"></div>
+                    <div class="face-foto" style="--i: 5;"><img src="foto.gato.jpg" alt="Foto 6"></div>
+                    <div class="face-foto" style="--i: 6;"><img src="foto.gato.jpg" alt="Foto 7"></div>
+                    <div class="face-foto" style="--i: 7;"><img src="foto.gato.jpg" alt="Foto 9"></div>
+                    <div class="face-foto" style="--i: 9;"><img src="foto.gato.jpg" alt="Foto 10"></div>
+                    <div class="face-foto" style="--i: 10;"><img src="foto.gato.jpg" alt="Foto 11"></div>
+                    <div class="face-foto" style="--i: 11;"><img src="foto.gato.jpg" alt="Foto 12"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bloco-jardim" class="secao-timer secao-jardim" style="margin-top: 30px; padding: 15px;">
+            <h3>Nosso Jardim Cultivado</h3>
+            <p class="subtexto" style="margin-bottom: 10px;">Uma nova tulipa cresce a cada visita!</p>
+            <div id="jardim-conquistas" class="jardim-container"></div>
+        </section>
+
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>

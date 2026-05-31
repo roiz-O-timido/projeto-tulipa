@@ -1,0 +1,397 @@
+body {
+    background-color: #1a1917; 
+    color: #f5f4f0;      
+    font-family: system-ui, -apple-system, sans-serif; 
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 412px; 
+    display: flex;
+    flex-direction: column;
+    gap: 40px;         
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.subtexto {
+    font-size: 0.9rem;
+    color: #a1a1aa; 
+    text-align: center;
+    margin: 0 0 20px 0;
+}
+
+.secao-timer, .secao-carrossel {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; 
+    transform: translateY(20px); 
+    transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s ease;
+}
+
+.secao-timer.revelado, .secao-carrossel.revelado {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.secao-timer {
+    position: relative; 
+    overflow: visible; 
+    background: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    border-radius: 20px; 
+    padding: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2); 
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#relogio-namoro {
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.4;
+    margin: 15px 0;
+}
+
+.bloco-tempo {
+    position: relative;
+    display: inline-block;
+}
+
+.coracao-fuga {
+    position: absolute;
+    bottom: 100%; 
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem; 
+    pointer-events: none;
+    z-index: 10;
+    animation: subirESumir 1.5s ease-out forwards;
+}
+
+@keyframes subirESumir {
+    0% {
+        transform: translate(-50%, 0) scale(0.3);
+        opacity: 0;
+    }
+    15% {
+        transform: translate(-50%, -5px) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50px) scale(0.5); 
+        opacity: 0;
+    }
+}
+
+.seletor-tempos {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease 0.2s, visibility 0.6s ease 0.2s;
+}
+
+.secao-timer.revelado .seletor-tempos {
+    opacity: 1;
+    visibility: visible;
+}
+
+.btn-tempo {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #a1a1aa;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-tempo:hover, .btn-tempo.ativo {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.secao-raspadinha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 10; 
+    min-height: 310px; 
+}
+
+.raspadinha-container {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #1a1917; 
+}
+
+.caule-fixo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%; 
+    height: auto;
+    z-index: 1; 
+    filter: invert(53%) sepia(21%) saturate(965%) hue-rotate(74deg) brightness(93%) contrast(89%);
+}
+
+.flor-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    opacity: 0; 
+    transition: opacity 0.3s ease;
+    -webkit-mask-image: url('petalas.png');
+    mask-image: url('petalas.png');
+    -webkit-mask-size: 90%;
+    mask-size: 90%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.flor-bg.visivel {
+    opacity: 1 !important;
+}
+
+#canvas-raspadinha {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 260px;
+    touch-action: none;
+    z-index: 3; 
+    -webkit-mask-image: url('petalas.png');
+    mask-image: url('petalas.png');
+    -webkit-mask-size: 90%;
+    mask-size: 90%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.status-texto {
+    margin-top: 15px;
+    font-weight: 600; 
+    font-size: 1.2rem;
+    height: 24px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s ease-out; 
+    text-align: center;
+}
+
+.status-texto.revelado {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cor-comum { color: #ffa6b9; text-shadow: 0 2px 4px rgba(255,166,185,0.2); }
+.cor-rara { color: #e63946; text-shadow: 0 2px 4px rgba(230,57,70,0.2); }
+.cor-epica { color: #8338ec; text-shadow: 0 2px 4px rgba(131,56,236,0.2); }
+.cor-lendaria { color: #ffb703; text-shadow: 0 2px 8px rgba(255,183,3,0.4); }
+
+.cor-mitica {
+    background: linear-gradient(45deg, #ff0055, #00ffff, #ff00b7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: pulsarTexto 2s infinite alternate;
+}
+
+@keyframes pulsarTexto {
+    0% { filter: drop-shadow(0 2px 2px rgba(0,255,255,0.3)); }
+    100% { filter: drop-shadow(0 2px 8px rgba(255,0,85,0.6)); }
+}
+
+@property --angulo-rgb {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.efeito-rgb {
+    background: conic-gradient(
+        from var(--angulo-rgb),
+        #ff0055, #ff9900, #33ff00, #00ffff, #0033ff, #ff00b7, #ff0055
+    ) !important;
+    background-size: 100% 100% !important;
+    animation: girarRedemoinho 4s linear infinite !important;
+}
+
+@keyframes girarRedemoinho {
+    0% { --angulo-rgb: 0deg; }
+    100% { --angulo-rgb: 360deg; }
+}
+
+.secao-carrossel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.palco-3d {
+    width: 300px;  
+    height: 300px; 
+    margin-top: 40px; 
+    margin-bottom: 40px;
+    position: relative;
+    perspective: 1500px; 
+    z-index: 1;
+    pointer-events: none; 
+}
+
+.globo-carrossel {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease-out;
+}
+
+.face-foto {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    left: 50%;
+    top: 50%;
+    margin-left: -90px; 
+    margin-top: -90px;  
+    transform-style: preserve-3d;
+    backface-visibility: hidden; 
+    pointer-events: auto; 
+    transform: rotateY(calc(var(--i) * (360deg / 11))) translateZ(310px);
+}
+
+.face-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 4px solid #ffffff; 
+    box-sizing: border-box;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); 
+}
+
+.chuva-petalas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+}
+
+.petala {
+    position: absolute;
+    background-color: #ffb6c1;
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.8;
+    animation: cairPetala linear forwards;
+}
+
+@keyframes cairPetala {
+    0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) translateX(100px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.jardim-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    width: 100%;
+    min-height: 50px;
+}
+
+.tulipa-jardim {
+    width: 25px;
+    height: 35px;
+    position: relative;
+    transform-origin: bottom center;
+    animation: crescerTulipa 1s ease-out forwards;
+    opacity: 0;
+}
+
+.tulipa-jardim::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 20px;
+    background-color: #ffb6c1;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.tulipa-jardim::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 20px;
+    background-color: #2d5a27;
+    border-radius: 2px;
+}
+
+@keyframes crescerTulipa {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
